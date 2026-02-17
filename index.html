@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireSync Dashboard | Firebase Sample App</title>
+    <meta name="description" content="A premium Firebase sample app showcasing Firestore and Auth integration.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="fire-icon">🔥</span>
+                <h1>FireSync</h1>
+            </div>
+            <nav>
+                <button id="loginBtn" class="btn btn-primary">Login with Google</button>
+                <div id="userProfile" class="user-profile hidden">
+                    <img id="userAvatar" src="" alt="Avatar">
+                    <span id="userName"></span>
+                    <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h2>Real-time Data Sync</h2>
+                <p>Add messages below to see them update instantly across all clients using Firebase Firestore.</p>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="card message-input-card">
+                    <h3>New Message</h3>
+                    <form id="messageForm">
+                        <div class="input-group">
+                            <textarea id="messageInput" placeholder="Write something amazing..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Post Message</button>
+                    </form>
+                </div>
+
+                <div class="card messages-list-card">
+                    <div class="card-header">
+                        <h3>Live Feed</h3>
+                        <span class="status-badge" id="syncStatus">
+                            <span class="dot"></span> Live
+                        </span>
+                    </div>
+                    <div id="messagesList" class="messages-list">
+                        <!-- Messages will appear here -->
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Connecting to Firebase...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="setupOverlay" class="overlay hidden">
+            <div class="modal">
+                <h2>Firebase Not Configured</h2>
+                <p>To get started, you need to create a Firebase project and paste your configuration in <code>firebase.js</code>.</p>
+                <ol>
+                    <li>Go to <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a>.</li>
+                    <li>Create a new project.</li>
+                    <li>Add a Web App and copy the <code>firebaseConfig</code> object.</li>
+                </ol>
+                <button id="closeOverlay" class="btn btn-primary">I'll do that now</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
